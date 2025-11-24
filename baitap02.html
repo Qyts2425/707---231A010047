@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bài tập 2: Form đăng ký và kiểm tra dữ liệu (validation) chi tiết bằng JavaScript.">
+    <meta name="author" content="707-MSSV">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <title>Bài tập 2 - Form Đăng ký Chuyên nghiệp</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">707-231A010047</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="baitap01.html">Bài tập 1</a></li>
+                <li><a href="baitap02.html" class="active">Bài tập 2</a></li> 
+                <li><a href="baitap03.html">Bài tập 3</a></li>
+                <li><a href="about.html">Giới thiệu</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="form-container">
+            <h2>Đăng ký tài khoản mới ✨</h2>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="name">Họ và tên:</label>
+                    <input type="text" id="name" name="name" required placeholder="Ví dụ: Nguyễn Văn A">
+                    <span class="error" id="nameError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required placeholder="example@gmail.com">
+                    <span class="error" id="emailError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Mật khẩu:</label>
+                    <input type="password" id="password" name="password" required placeholder="Ít nhất 8 ký tự (hoa, thường, số)">
+                    <span class="error" id="passwordError"></span>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">Tôi đồng ý với các **Điều khoản Dịch vụ**.</label>
+                    <span class="error" id="termsError"></span>
+                </div>
+
+                <button type="submit" class="btn">Đăng ký ngay</button>
+            </form>
+            
+            <div id="successMessage" class="success-message"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>**© 2024 Dự án Lập trình Web - 707-231A010047**. Bảo lưu mọi quyền.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ------------------ HÀM HỖ TRỢ ------------------
+        function displayError(elementId, message) {
+            const errorElement = document

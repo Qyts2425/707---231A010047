@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bài tập 1: Ứng dụng tìm kiếm sản phẩm với JavaScript lọc không phân biệt chữ hoa/thường.">
+    <meta name="author" content="707-MSSV">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <title>Bài tập 1 - Tìm kiếm Sản phẩm</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">707-231A010047</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="baitap01.html" class="active">Bài tập 1</a></li>
+                <li><a href="baitap02.html">Bài tập 2</a></li>
+                <li><a href="baitap03.html">Bài tập 3</a></li>
+                <li><a href="about.html">Giới thiệu</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2>Tìm kiếm sản phẩm</h2>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm cần tìm...">
+            <button id="searchBtn" class="btn">Tìm kiếm</button>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+
+        <div id="productList" class="product-grid">
+            </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>**© 2024 Dự án Lập trình Web - 707-231A010047**. Bảo lưu mọi quyền.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Danh sách sản phẩm mẫu (giữ nguyên)
+        const products = [
+            { id: 1, name: "Áo thun cổ tròn", price: 150000, category: "Thời trang" },
+            // ... thêm các sản phẩm khác
+        ];
+
+        // Hàm hiển thị sản phẩm (giữ nguyên)
+        function displayProducts(productArray) {
+            const productList = document.getElementById('productList');
+            productList.innerHTML = '';
+            
+            if (productArray.length === 0) {
+                productList.innerHTML = '<p style="text-align: center; color: #666;">Không có sản phẩm nào để hiển thị.</p>';
+                return;
+            }
+
+            productArray.forEach(product => {
+                const productDiv = document.createElement('div');
+                productDiv.className = 'product-card';
+                productDiv.innerHTML = `
+                    <h4>${product.name}</h4>
+                    <p>Giá: ${product.price.toLocaleString('vi-VN')} VNĐ</p>
+                    <p class="category">Danh mục: ${product.category}</p>
+                `;
+                productList.appendChild(productDiv);
+            });
+        }
+
+        // Hàm tìm kiếm (giữ nguyên logic)
+        function searchProducts() {
+            const searchInput = document.getElementById('searchInput');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            let searchTerm = searchInput.value.trim();
+            errorMessage.textContent = '';
+            errorMessage.style.display = 'none';
+            
+            if (searchTerm === '') {
+                displayProducts(products);
+                return;
+            }
+            
+            searchTerm = searchTerm.toLowerCase();
+            
+            const filteredProducts = products.filter(product => {
+                return product.name.toLowerCase().includes(searchTerm);
+            });
+            
+            if (filteredProducts.length === 0) {
+                errorMessage.textContent = `❌ Không tìm thấy sản phẩm nào với từ khóa "${searchInput.value}"`;
+                errorMessage.style.display = 'block';
+                displayProducts([]);
+            } else {
+                displayProducts(filteredProducts);
+            }
+        }
+        
+        // 🚀 Kỹ thuật chuyên nghiệp: Sử dụng Event Listener
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hiển thị tất cả sản phẩm khi trang vừa tải
+            displayProducts(products);
+
+            const searchBtn = document.getElementById('searchBtn');
+            const searchInput = document.getElementById('searchInput');
+            
+            // Lắng nghe sự kiện click trên nút Tìm kiếm
+            searchBtn.addEventListener('click', searchProducts);
+            
+            // Cho phép tìm kiếm khi nhấn Enter trên input
+            searchInput.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    searchProducts();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

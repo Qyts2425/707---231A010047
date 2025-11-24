@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trang liên hệ để gửi phản hồi và nhận được hỗ trợ từ sinh viên thực hiện dự án.">
+    <meta name="author" content="707-MSSV">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <title>Liên hệ - 707-MSSV</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">707-231A010047</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="baitap01.html">Bài tập 1</a></li>
+                <li><a href="baitap02.html">Bài tập 2</a></li>
+                <li><a href="baitap03.html">Bài tập 3</a></li>
+                <li><a href="about.html">Giới thiệu</a></li>
+                <li><a href="contact.html" class="active">Liên hệ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="form-container">
+            <h2>Gửi tin nhắn cho chúng tôi</h2>
+            
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="contactName">Họ và tên:</label>
+                    <input type="text" id="contactName" required placeholder="Tên của bạn">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contactEmail">Email:</label>
+                    <input type="email" id="contactEmail" required placeholder="email@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contactMessage">Tin nhắn:</label>
+                    <textarea id="contactMessage" rows="5" required placeholder="Nội dung bạn muốn gửi..."></textarea>
+                </div>
+
+                <button type="submit" class="btn">Gửi tin nhắn</button>
+            </form>
+            <div id="contactSuccess" class="success-message"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>**© 2024 Dự án Lập trình Web - 707-231A010047**. Bảo lưu mọi quyền.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 🚀 Kỹ thuật chuyên nghiệp: Sử dụng Event Listener
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('contactForm').addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                const name = document.getElementById('contactName').value;
+                const email = document.getElementById('contactEmail').value;
+                const message = document.getElementById('contactMessage').value;
+                
+                const successMessage = document.getElementById('contactSuccess');
+                
+                // Hiển thị thông báo thành công
+                successMessage.textContent = '🎉 Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi sớm nhất.';
+                successMessage.style.display = 'block';
+                
+                // Reset form
+                this.reset();
+                
+                // Ẩn thông báo sau 5 giây
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
